@@ -61,15 +61,22 @@ footer{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;al
 footer a,footer button{color:#e1e1e1}
 footer button{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .hero>div{min-width:0}
-.ver{display:inline-flex;flex-wrap:wrap;margin:4px 0 10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);max-width:100%;background:var(--muted)}
-.ver label{position:relative;cursor:pointer;flex:1 1 auto}
-.ver input{position:absolute;opacity:0;pointer-events:none}
-.ver span{display:block;white-space:nowrap;padding:5px 12px;border-right:2px solid var(--ink);color:var(--ink)}
-.ver label:last-child span{border-right:0}
-.ver input:checked+span{background:var(--ink);color:var(--cream)}
-.ver input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-4px}
-.ver .new{font-size:11px;margin-left:6px;padding:0 4px;background:var(--accent);color:var(--cream);vertical-align:1px}
+/* download drop-down: one button, the versions listed under it (one <li> per jar) */
+.dd{position:relative;display:inline-block}
+.dd>.btn::after{content:" \25BE"}
+.dd[data-open]>.btn::after{content:" \25B4"}
+.menu{position:absolute;left:0;top:calc(100% + 6px);z-index:10;margin:0;padding:0;list-style:none;min-width:max(100%,300px);max-width:min(420px,calc(100vw - 48px));max-height:min(360px,60vh);overflow-y:auto;background:var(--cream);border:2px solid var(--ink);box-shadow:5px 6px 0 var(--ink)}
+.dd:not([data-open]) .menu{display:none}
+.menu li{margin:0;border-bottom:1px solid var(--muted)}.menu li:last-child{border-bottom:0}
+.menu a{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:7px 12px;color:var(--ink);text-decoration:none}
+.menu a:hover,.menu a:focus{background:var(--ink);color:var(--cream);outline:none}
+.menu .mc{font-weight:700}
+.menu .sz{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;opacity:.8}
+.menu .rq{font-size:13px;opacity:.85}
+.menu .new{font-size:11px;margin-left:6px;padding:0 4px;background:var(--accent);color:var(--cream);vertical-align:1px;font-weight:400}
+.menu li.hi a{box-shadow:inset 4px 0 0 var(--accent)}
 .req{margin:2px 0 0;font-size:14px}.req b{color:var(--accent)}
+.vers{margin:4px 0 8px;padding-left:20px}.vers li{margin-bottom:2px}
 .modal{position:fixed;inset:0;background:rgba(20,20,20,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}.modal.on{display:flex}
 .modal .box{max-width:480px;width:100%;box-shadow:8px 10px 0 var(--ink)}
 .modal .btns{justify-content:center;margin-top:12px}
@@ -103,12 +110,18 @@ html:not(.adult) img{filter:blur(28px);clip-path:inset(0)}
       <h1>NeoJenny</h1>
       <p>A full rewrite of 1.12.2's FapCraft for modern versions of the game. It aims to be a faithful reconstruction of the original wherever possible, with minor tweaks to bring it into the modern era.</p>
       <p><b>Adults only (18+).</b></p>
-      <div class="ver" role="radiogroup" aria-label="Minecraft version">
-        <label><input type="radio" name="ver" value="1.21.1" checked><span>1.21.1 &middot; NeoForge</span></label>
-        <label><input type="radio" name="ver" value="1.20.1"><span>1.20.1 &middot; Forge<b class="new">NEW</b></span></label>
+      <div class="btns">
+        <div class="dd" id="dd">
+          <a class="btn" id="get" href="#versions" aria-haspopup="true" aria-expanded="false" aria-controls="versions">Download</a>
+          <!-- One line per downloadable jar, newest Minecraft first. data-* fields: Minecraft version, loader, Java.
+               Put <b class="new">NEW</b> after the version for a badge. The Install box's list is built from this one. -->
+          <ul class="menu" id="versions" role="menu" aria-label="Pick your Minecraft version">
+            <li data-mc="1.21.1" data-loader="NeoForge 21.1.242+" data-java="21"><a role="menuitem" href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-neoforge-1.21.1.jar"><span class="mc">Minecraft 1.21.1</span><span class="sz">35 MB</span><span class="rq">NeoForge 21.1.242+ &middot; Java 21</span></a></li>
+            <li data-mc="1.20.1" data-loader="Forge 47.1+" data-java="17"><a role="menuitem" href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-forge-1.20.1.jar"><span class="mc">Minecraft 1.20.1<b class="new">NEW</b></span><span class="sz">35 MB</span><span class="rq">Forge 47.1+ &middot; Java 17</span></a></li>
+          </ul>
+        </div><a class="btn p" href="https://discord.gg/za6UejgY4y" data-goatcounter-click="discord" data-goatcounter-title="Discord">Join the Discord</a><a class="btn p" href="https://github.com/nicetraining/PooPooWumboDoodyCraft-source">Read me</a>
       </div>
-      <div class="btns"><a class="btn" id="get" href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-neoforge-1.21.1.jar" data-goatcounter-click="download-jar" data-goatcounter-title="Download the jar">Download for 1.21.1 (35 MB)</a><a class="btn p" href="https://discord.gg/za6UejgY4y" data-goatcounter-click="discord" data-goatcounter-title="Discord">Join the Discord</a><a class="btn p" href="https://github.com/nicetraining/PooPooWumboDoodyCraft-source">Read me</a></div>
-      <p class="req" id="req">Needs <b>Minecraft 1.21.1</b> with NeoForge 21.1.242+ and Java 21.</p>
+      <p class="req">Pick your Minecraft version from the list.</p>
       <p class="dl" id="dl" hidden>Downloaded <b id="dlc"></b> times</p>
     </div>
   </section>
@@ -129,13 +142,13 @@ html:not(.adult) img{filter:blur(28px);clip-path:inset(0)}
       <h2><span class="t">Install</span><span class="tag">3 steps</span></h2>
       <div class="in">
         <ol>
-          <li>Install <span class="js-loader">NeoForge</span> for Minecraft <span class="js-mc">1.21.1</span>.</li>
-          <li><a class="js-get" href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-neoforge-1.21.1.jar" data-goatcounter-click="download-jar" data-goatcounter-title="Download the jar">Download the jar</a> for <span class="js-mc">1.21.1</span> from this page.</li>
+          <li>Install the mod loader for your Minecraft version (see below).</li>
+          <li><a href="#download">Download the jar</a> for that version from this page.</li>
           <li>Drop it into your <code>mods</code> folder and start the game.</li>
         </ol>
-        <p style="margin-top:12px"><span class="ok">OK</span> <span id="okline">Minecraft 1.21.1 / NeoForge 21.1.242+ / Java 21</span></p>
-        <p id="gecko">GeckoLib is bundled in the jar. 1.12.2 worlds are not migrated.</p>
-        <p>Other version: <a href="#download" id="other">1.20.1 (Forge)</a></p>
+        <p style="margin-top:12px"><span class="ok">OK</span> Supported versions:</p>
+        <ul class="vers" id="vers"><li>Minecraft 1.21.1 / NeoForge 21.1.242+ / Java 21</li><li>Minecraft 1.20.1 / Forge 47.1+ / Java 17</li></ul>
+        <p>GeckoLib is bundled in the jar. If your modpack already has its own GeckoLib, keep it up to date. 1.12.2 worlds are not migrated.</p>
       </div>
     </section>
   </div>
@@ -143,7 +156,7 @@ html:not(.adult) img{filter:blur(28px);clip-path:inset(0)}
   <section class="box" id="changelog">
     <h2><span class="t">What's new</span><span class="tag">1.20.1 &middot; 2026-12-06</span></h2>
     <div class="in">
-      <p><b>NeoJenny now runs on Minecraft 1.20.1 with Forge.</b> It is the same mod as v1.1.3 for 1.21.1: every girl, scene, structure and item. Pick 1.20.1 in the download panel above.</p>
+      <p><b>NeoJenny now runs on Minecraft 1.20.1 with Forge.</b> It is the same mod as v1.1.3 for 1.21.1: every girl, scene, structure and item. Pick 1.20.1 from the Download button above.</p>
       <div class="btns"><a class="btn p" href="changelog.html">Read the full changelog</a></div>
     </div>
   </section>
@@ -194,32 +207,25 @@ html:not(.adult) img{filter:blur(28px);clip-path:inset(0)}
   if(!ok()){gate.classList.add('on');document.getElementById('yes').focus()}
   document.getElementById('yes').onclick=function(){try{localStorage.setItem(KEY,'1')}catch(e){}document.documentElement.classList.add('adult');gate.classList.remove('on')};
   document.getElementById('no').onclick=function(){location.href='https://www.google.com/'};
-  // download panel: one jar per Minecraft version (all attached to the latest release)
-  var BASE='https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/';
-  var V={
-    '1.21.1':{jar:'NeoJenny-neoforge-1.21.1.jar',loader:'NeoForge',req:'NeoForge 21.1.242+ and Java 21',ok:'NeoForge 21.1.242+ / Java 21',
-      gecko:'GeckoLib is bundled in the jar. 1.12.2 worlds are not migrated.'},
-    '1.20.1':{jar:'NeoJenny-forge-1.20.1.jar',loader:'Forge',req:'Forge 47.1+ and Java 17',ok:'Forge 47.1+ / Java 17',
-      gecko:'GeckoLib is bundled in the jar; if your pack already has GeckoLib, it needs 4.8.6 or newer. 1.12.2 worlds are not migrated.'}
-  };
-  var get=document.getElementById('get'),req=document.getElementById('req'),other=document.getElementById('other'),VK='pwdc-ver';
-  function pick(v,remember){
-    var d=V[v];if(!d)return;
-    document.querySelectorAll('input[name=ver]').forEach(function(r){r.checked=r.value===v});
-    get.href=BASE+d.jar;get.textContent='Download for '+v+' (35 MB)';get.setAttribute('data-goatcounter-click','download-jar-'+v);
-    req.innerHTML='Needs <b>Minecraft '+v+'</b> with '+d.req+'.';
-    document.querySelectorAll('.js-loader').forEach(function(e){e.textContent=d.loader});
-    document.querySelectorAll('.js-mc').forEach(function(e){e.textContent=v});
-    document.querySelectorAll('.js-get').forEach(function(e){e.href=BASE+d.jar;e.setAttribute('data-goatcounter-click','download-jar-'+v)});
-    document.getElementById('okline').textContent='Minecraft '+v+' / '+d.ok;
-    document.getElementById('gecko').textContent=d.gecko;
-    var o=v==='1.21.1'?'1.20.1':'1.21.1';other.textContent=o+' ('+V[o].loader+')';other.onclick=function(e){e.preventDefault();pick(o,true);document.getElementById('download').scrollIntoView()};
-    if(remember){try{localStorage.setItem(VK,v)}catch(e){}}
-  }
-  document.querySelectorAll('input[name=ver]').forEach(function(r){r.onchange=function(){pick(r.value,true)}});
+  // download drop-down: the button opens the list of jars; each jar is counted on its own in GoatCounter
+  var dd=document.getElementById('dd'),get=document.getElementById('get'),menu=document.getElementById('versions');
+  var items=[].slice.call(menu.querySelectorAll('li'));
+  items.forEach(function(li){var a=li.querySelector('a');a.setAttribute('data-goatcounter-click','download-jar-'+li.dataset.mc);a.setAttribute('data-goatcounter-title','Download for '+li.dataset.mc)});
+  document.getElementById('vers').innerHTML=items.map(function(li){return '<li>Minecraft '+li.dataset.mc+' / '+li.dataset.loader+' / Java '+li.dataset.java+'</li>'}).join('');
+  function links(){return [].slice.call(menu.querySelectorAll('a'))}
+  function open(focusFirst){dd.setAttribute('data-open','');get.setAttribute('aria-expanded','true');var hi=menu.querySelector('li.hi a');if(focusFirst)(hi||links()[0]).focus();if(hi)hi.scrollIntoView({block:'nearest'})}
+  function close(back){dd.removeAttribute('data-open');get.setAttribute('aria-expanded','false');if(back)get.focus()}
+  get.onclick=function(e){e.preventDefault();dd.hasAttribute('data-open')?close():open(e.detail===0)};
+  get.onkeydown=function(e){if(e.key==='ArrowDown'){e.preventDefault();open(true)}};
+  menu.onkeydown=function(e){var L=links(),i=L.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();L[Math.min(i+1,L.length-1)].focus()}
+    else if(e.key==='ArrowUp'){e.preventDefault();i<=0?get.focus():L[i-1].focus()}
+    else if(e.key==='Escape'){e.preventDefault();close(true)}
+    else if(e.key==='Tab'){close()}};
+  document.addEventListener('click',function(e){if(!dd.contains(e.target))close()});
+  // a link like ?v=1.20.1 marks that version in the list and opens it
   var want=(location.search.match(/[?&]v=([0-9.]+)/)||[])[1];
-  if(!want){try{want=localStorage.getItem(VK)}catch(e){}}
-  pick(V[want]?want:'1.21.1',false);
+  if(want){var li=menu.querySelector('li[data-mc="'+want+'"]');if(li){li.classList.add('hi');document.getElementById('download').scrollIntoView();open(false)}}
   var pb=document.getElementById('pal');function lab(){pb.textContent='palette: '+window.__pal.cur+' (change)'}
   // download counter: GitHub counts each download of the release files itself (all releases added up),
   // so it cannot be raised without really downloading the jar. Cached for 10 minutes per visitor.
