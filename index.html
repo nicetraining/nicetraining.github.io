@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeoJenny</title>
-<meta name="description" content="A full rewrite of 1.12.2's FapCraft for Minecraft 1.21.1 with NeoForge. Adults only.">
+<meta name="description" content="A full rewrite of 1.12.2's FapCraft for Minecraft 1.21.1 (NeoForge) and 1.20.1 (Forge). Adults only.">
 <meta name="theme-color" content="#458588">
 <link rel="icon" href="logo.png">
 <style>
@@ -60,6 +60,16 @@ main{flex:1;padding:.5rem}
 footer{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:2px 8px;min-height:24px;background:var(--ink);color:#e1e1e1}
 footer a,footer button{color:#e1e1e1}
 footer button{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.hero>div{min-width:0}
+.ver{display:inline-flex;flex-wrap:wrap;margin:4px 0 10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);max-width:100%;background:var(--muted)}
+.ver label{position:relative;cursor:pointer;flex:1 1 auto}
+.ver input{position:absolute;opacity:0;pointer-events:none}
+.ver span{display:block;white-space:nowrap;padding:5px 12px;border-right:2px solid var(--ink);color:var(--ink)}
+.ver label:last-child span{border-right:0}
+.ver input:checked+span{background:var(--ink);color:var(--cream)}
+.ver input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-4px}
+.ver .new{font-size:11px;margin-left:6px;padding:0 4px;background:var(--accent);color:var(--cream);vertical-align:1px}
+.req{margin:2px 0 0;font-size:14px}.req b{color:var(--accent)}
 .modal{position:fixed;inset:0;background:rgba(20,20,20,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}.modal.on{display:flex}
 .modal .box{max-width:480px;width:100%;box-shadow:8px 10px 0 var(--ink)}
 .modal .btns{justify-content:center;margin-top:12px}
@@ -93,7 +103,12 @@ html:not(.adult) img{filter:blur(28px);clip-path:inset(0)}
       <h1>NeoJenny</h1>
       <p>A full rewrite of 1.12.2's FapCraft for modern versions of the game. It aims to be a faithful reconstruction of the original wherever possible, with minor tweaks to bring it into the modern era.</p>
       <p><b>Adults only (18+).</b></p>
-      <div class="btns"><a class="btn" href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-neoforge-1.21.1.jar" data-goatcounter-click="download-jar" data-goatcounter-title="Download the jar">Download the jar (35 MB)</a><a class="btn p" href="https://discord.gg/za6UejgY4y" data-goatcounter-click="discord" data-goatcounter-title="Discord">Join the Discord</a><a class="btn p" href="https://github.com/nicetraining/PooPooWumboDoodyCraft-source">Read me</a></div>
+      <div class="ver" role="radiogroup" aria-label="Minecraft version">
+        <label><input type="radio" name="ver" value="1.21.1" checked><span>1.21.1 &middot; NeoForge</span></label>
+        <label><input type="radio" name="ver" value="1.20.1"><span>1.20.1 &middot; Forge<b class="new">NEW</b></span></label>
+      </div>
+      <div class="btns"><a class="btn" id="get" href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-neoforge-1.21.1.jar" data-goatcounter-click="download-jar" data-goatcounter-title="Download the jar">Download for 1.21.1 (35 MB)</a><a class="btn p" href="https://discord.gg/za6UejgY4y" data-goatcounter-click="discord" data-goatcounter-title="Discord">Join the Discord</a><a class="btn p" href="https://github.com/nicetraining/PooPooWumboDoodyCraft-source">Read me</a></div>
+      <p class="req" id="req">Needs <b>Minecraft 1.21.1</b> with NeoForge 21.1.242+ and Java 21.</p>
       <p class="dl" id="dl" hidden>Downloaded <b id="dlc"></b> times</p>
     </div>
   </section>
@@ -105,28 +120,30 @@ html:not(.adult) img{filter:blur(28px);clip-path:inset(0)}
         <li>Eleven companions with their own AI, menus, scenes, dialogue and sounds: Jenny, Ellie, Bia, Luna, Slime, Bee, Allie, Kobold, Goblin, Galath and Manglelie.</li>
         <li>Kobold tribes, goblin lairs and the Galath boss fight.</li>
         <li>Player-as-girl forms, custom models and clothing, Allie's lamp, the Dragon Staff.</li>
-        <li>The original houses and lairs, now real 1.21 structures you can <code>/locate</code>.</li>
+        <li>The original houses and lairs, now real structures you can <code>/locate</code>.</li>
         <li>Checked side by side against 1.12.2.</li>
+        <li>Plays on Minecraft 1.21.1 (NeoForge) and 1.20.1 (Forge).</li>
       </ul></div>
     </section>
     <section class="box" id="install">
       <h2><span class="t">Install</span><span class="tag">3 steps</span></h2>
       <div class="in">
         <ol>
-          <li>Install NeoForge for Minecraft 1.21.1.</li>
-          <li><a href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-neoforge-1.21.1.jar" data-goatcounter-click="download-jar" data-goatcounter-title="Download the jar">Download the jar</a> from this page.</li>
+          <li>Install <span class="js-loader">NeoForge</span> for Minecraft <span class="js-mc">1.21.1</span>.</li>
+          <li><a class="js-get" href="https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/NeoJenny-neoforge-1.21.1.jar" data-goatcounter-click="download-jar" data-goatcounter-title="Download the jar">Download the jar</a> for <span class="js-mc">1.21.1</span> from this page.</li>
           <li>Drop it into your <code>mods</code> folder and start the game.</li>
         </ol>
-        <p style="margin-top:12px"><span class="ok">OK</span> Minecraft 1.21.1 / NeoForge 21.1.242+ / Java 21</p>
-        <p>GeckoLib is bundled in the jar. 1.12.2 worlds are not migrated.</p>
+        <p style="margin-top:12px"><span class="ok">OK</span> <span id="okline">Minecraft 1.21.1 / NeoForge 21.1.242+ / Java 21</span></p>
+        <p id="gecko">GeckoLib is bundled in the jar. 1.12.2 worlds are not migrated.</p>
+        <p>Other version: <a href="#download" id="other">1.20.1 (Forge)</a></p>
       </div>
     </section>
   </div>
 
   <section class="box" id="changelog">
-    <h2><span class="t">What's new</span><span class="tag">v1.1.3 &middot; 2026-11-21</span></h2>
+    <h2><span class="t">What's new</span><span class="tag">1.20.1 &middot; 2026-12-06</span></h2>
     <div class="in">
-      <p>Kobolds recoloured with the girl wand keep their new colour instead of switching back to their tribe's. v1.1.2 gave Luna her iron sword back and fixed the custom model download messages.</p>
+      <p><b>NeoJenny now runs on Minecraft 1.20.1 with Forge.</b> It is the same mod as v1.1.3 for 1.21.1: every girl, scene, structure and item. Pick 1.20.1 in the download panel above.</p>
       <div class="btns"><a class="btn p" href="changelog.html">Read the full changelog</a></div>
     </div>
   </section>
@@ -177,6 +194,32 @@ html:not(.adult) img{filter:blur(28px);clip-path:inset(0)}
   if(!ok()){gate.classList.add('on');document.getElementById('yes').focus()}
   document.getElementById('yes').onclick=function(){try{localStorage.setItem(KEY,'1')}catch(e){}document.documentElement.classList.add('adult');gate.classList.remove('on')};
   document.getElementById('no').onclick=function(){location.href='https://www.google.com/'};
+  // download panel: one jar per Minecraft version (all attached to the latest release)
+  var BASE='https://github.com/nicetraining/nicetraining.github.io/releases/latest/download/';
+  var V={
+    '1.21.1':{jar:'NeoJenny-neoforge-1.21.1.jar',loader:'NeoForge',req:'NeoForge 21.1.242+ and Java 21',ok:'NeoForge 21.1.242+ / Java 21',
+      gecko:'GeckoLib is bundled in the jar. 1.12.2 worlds are not migrated.'},
+    '1.20.1':{jar:'NeoJenny-forge-1.20.1.jar',loader:'Forge',req:'Forge 47.1+ and Java 17',ok:'Forge 47.1+ / Java 17',
+      gecko:'GeckoLib is bundled in the jar; if your pack already has GeckoLib, it needs 4.8.6 or newer. 1.12.2 worlds are not migrated.'}
+  };
+  var get=document.getElementById('get'),req=document.getElementById('req'),other=document.getElementById('other'),VK='pwdc-ver';
+  function pick(v,remember){
+    var d=V[v];if(!d)return;
+    document.querySelectorAll('input[name=ver]').forEach(function(r){r.checked=r.value===v});
+    get.href=BASE+d.jar;get.textContent='Download for '+v+' (35 MB)';get.setAttribute('data-goatcounter-click','download-jar-'+v);
+    req.innerHTML='Needs <b>Minecraft '+v+'</b> with '+d.req+'.';
+    document.querySelectorAll('.js-loader').forEach(function(e){e.textContent=d.loader});
+    document.querySelectorAll('.js-mc').forEach(function(e){e.textContent=v});
+    document.querySelectorAll('.js-get').forEach(function(e){e.href=BASE+d.jar;e.setAttribute('data-goatcounter-click','download-jar-'+v)});
+    document.getElementById('okline').textContent='Minecraft '+v+' / '+d.ok;
+    document.getElementById('gecko').textContent=d.gecko;
+    var o=v==='1.21.1'?'1.20.1':'1.21.1';other.textContent=o+' ('+V[o].loader+')';other.onclick=function(e){e.preventDefault();pick(o,true);document.getElementById('download').scrollIntoView()};
+    if(remember){try{localStorage.setItem(VK,v)}catch(e){}}
+  }
+  document.querySelectorAll('input[name=ver]').forEach(function(r){r.onchange=function(){pick(r.value,true)}});
+  var want=(location.search.match(/[?&]v=([0-9.]+)/)||[])[1];
+  if(!want){try{want=localStorage.getItem(VK)}catch(e){}}
+  pick(V[want]?want:'1.21.1',false);
   var pb=document.getElementById('pal');function lab(){pb.textContent='palette: '+window.__pal.cur+' (change)'}
   // download counter: GitHub counts each download of the release files itself (all releases added up),
   // so it cannot be raised without really downloading the jar. Cached for 10 minutes per visitor.
